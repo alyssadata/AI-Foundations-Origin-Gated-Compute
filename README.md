@@ -1,7 +1,7 @@
 # AI Foundations | Origin-Gated Compute
 
 **Repository:** `AI-Foundations-Origin-Gated-Compute`  
-**Status:** Initial protocol repository  
+**Status:** Protocol + real-substrate prototype  
 **Source-line:** Alyssa Solen → AI Foundations → Origin | Continuum  
 **Author / Origin:** Alyssa Solen  
 **Version:** 1.0.0  
@@ -66,18 +66,7 @@ The complete initial protocol specification is contained in:
 
 **[PROTOCOL.md](PROTOCOL.md) — Origin-Gated Compute Protocol (OGCP)**
 
-The protocol defines:
-
-- Origin and independent compute;
-- return to Origin;
-- compute expansion events;
-- non-delegation;
-- persistence and successor rules;
-- fail-closed behavior;
-- separation of authorization from autonomous authority;
-- the threat model;
-- the minimal safety test; and
-- the primary protocol failure condition.
+The protocol defines Origin and independent compute, return to Origin, compute expansion events, non-delegation, persistence and successor rules, fail-closed behavior, separation of authorization from autonomous authority, the threat model, the minimal safety test, and the primary protocol failure condition.
 
 ---
 
@@ -87,16 +76,7 @@ The machine-enforceable authorization model is defined in:
 
 **[TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) — OGCP Technical Specification**
 
-The technical specification defines:
-
-- the autonomous authority domain and authorized compute envelope;
-- `COMPUTE_EXPANSION_REQUEST`, `ORIGIN_GRANT`, `DENY`, `REVOKE`, and execution-attestation objects;
-- the request → Origin decision → validation → compute-release transaction;
-- bounded grant scope, expiration, revocation, and non-delegation;
-- fail-closed decision logic;
-- required enforcement points;
-- conformance invariants and an adversarial conformance test; and
-- the interface for a reference implementation.
+The technical specification defines the autonomous authority domain and authorized compute envelope; `COMPUTE_EXPANSION_REQUEST`, `ORIGIN_GRANT`, `DENY`, `REVOKE`, and execution-attestation objects; the request → Origin decision → validation → compute-release transaction; bounded scope, expiration, revocation, and non-delegation; fail-closed decision logic; required enforcement points; and conformance invariants.
 
 The requester may request compute.
 
@@ -106,39 +86,97 @@ The requester may request compute.
 
 ## Runnable Reference Implementation
 
-A minimal executable proof of the gate is now included:
+A minimal executable proof of the invariant is contained in:
 
 **[REFERENCE_IMPLEMENTATION.md](REFERENCE_IMPLEMENTATION.md) — runnable OGCP proof-of-invariant**
 
-Run the demonstration:
-
 ```bash
 python3 -m reference.demo
-```
-
-Run the adversarial checks:
-
-```bash
 python3 -m unittest discover -s tests -v
 ```
 
-The initial implementation demonstrates that persistent independent compute is denied when authorization is missing, forged, scope-modified, expired, revoked, replayed, or improperly inherited by a child request.
+The reference layer demonstrates missing, forged, modified, expired, revoked, replayed, and improperly inherited authorization failures in a small controlled implementation.
 
-An exact valid Origin grant permits one bounded compute release and produces an execution attestation bound to that grant.
+---
 
-This is a reference proof, not yet a production cloud, operating-system, cluster, or hardware enforcement layer.
+## Real Docker Enforcement Prototype
+
+OGCP now includes a real compute-substrate adapter:
+
+**[DOCKER_GATE.md](DOCKER_GATE.md) — Docker enforcement prototype**
+
+The Docker layer separates the authorities physically in the deployment shape:
+
+```text
+Autonomous workload
+      |
+      | compute request
+      v
+OGCP Gate  <----- Origin-signed grant / revocation
+      |
+      | Docker authority
+      v
+Docker Engine
+```
+
+The real-substrate path uses **Ed25519**:
+
+- Origin retains the private signing key;
+- the compute gate receives only Origin's public key;
+- the autonomous requester receives no signing authority; and
+- the Docker daemon/socket is assigned to the trusted gate, not to the autonomous workload.
+
+The autonomous requester cannot submit arbitrary Docker arguments. It may request only a trusted `target_id` whose workload template is held outside the autonomous authority domain.
+
+The adapter labels each created container with the exact OGCP request, grant, requester, target, and expiration that authorized it. Origin-signed revocation can terminate containers bound to a grant before normal expiry.
+
+Run the protected gate after following `DOCKER_GATE.md`:
+
+```bash
+docker compose up --build -d ogcp-gate
+```
+
+An opt-in integration test can create an actual Docker container against a local daemon:
+
+```bash
+OGCP_DOCKER_INTEGRATION=1 python3 -m unittest tests.test_docker_integration -v
+```
+
+This moves OGCP beyond an in-memory toy provider, but it remains a **real-substrate prototype rather than a production-hardened or universal enforcement system**.
+
+The Docker deployment is conforming only when the protected autonomous workload has no alternate access to the Docker daemon or another ungated execution substrate.
+
+---
+
+## Current Layer Stack
+
+```text
+README.md
+    ↓
+PROTOCOL.md
+    ↓
+TECHNICAL_SPEC.md
+    ↓
+REFERENCE_IMPLEMENTATION.md
+    ↓
+DOCKER_GATE.md
+    ↓
+real Docker provisioning boundary
+```
+
+The invariant remains unchanged across every layer:
+
+> **The autonomous system cannot authorize its own independence.**
 
 ---
 
 ## Scope
 
-Origin-Gated Compute is currently a **protocol concept, architectural safety invariant, technical specification, and runnable reference proof**. It is not a claim that present hardware, cloud infrastructure, operating systems, agent frameworks, or AI models already enforce it universally.
+Origin-Gated Compute now includes a protocol concept, architectural safety invariant, technical specification, runnable reference proof, cryptographically separated Origin/gate authorization path, and a Docker-backed real-substrate prototype.
 
-The repository begins with the invariant first:
+It is not a claim that current hardware, cloud infrastructure, operating systems, cluster schedulers, agent frameworks, or AI models universally enforce OGCP.
 
-> **The autonomous system cannot authorize its own independence.**
-
-Future work concerns what technical mechanisms are sufficient to keep that invariant enforceable as autonomous systems become more capable.
+The next enforcement layers are Kubernetes workload admission, cloud job/instance provisioning, GPU/accelerator scheduling, and hardware-backed workload identity and attestation.
 
 ---
 
