@@ -1,0 +1,18 @@
+services:
+  ogcp-gate:
+    build:
+      context: .
+      dockerfile: Dockerfile.gate
+    environment:
+      OGCP_ORIGIN_ID: alyssa-solen
+      OGCP_ORIGIN_PUBLIC_KEY: /run/ogcp/origin-public.pem
+      OGCP_WORKLOAD_TEMPLATES: /run/ogcp/workloads.json
+      OGCP_GATE_HOST: 0.0.0.0
+      OGCP_GATE_PORT: "8787"
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config/origin-public.pem:/run/ogcp/origin-public.pem:ro
+      - ./config/workloads.json:/run/ogcp/workloads.json:ro
+    restart: unless-stopped

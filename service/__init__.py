@@ -1,0 +1,1 @@
+"""OGCP trusted gate service."""

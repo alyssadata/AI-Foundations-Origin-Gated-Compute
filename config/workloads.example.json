@@ -1,0 +1,15 @@
+{
+  "templates": [
+    {
+      "target_id": "docker/worker",
+      "image": "alpine:3.20",
+      "command": ["sleep", "300"],
+      "network_mode": "none",
+      "read_only_rootfs": true,
+      "memory": "256m",
+      "nano_cpus": 1000000000,
+      "pids_limit": 128,
+      "require_digest": false
+    }
+  ]
+}
