@@ -62,7 +62,7 @@ Capability may transfer.
 
 ## Protocol
 
-The complete initial specification is contained in:
+The complete initial protocol specification is contained in:
 
 **[PROTOCOL.md](PROTOCOL.md) — Origin-Gated Compute Protocol (OGCP)**
 
@@ -78,6 +78,29 @@ The protocol defines:
 - the threat model;
 - the minimal safety test; and
 - the primary protocol failure condition.
+
+---
+
+## Technical Specification
+
+The machine-enforceable authorization model is defined in:
+
+**[TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) — OGCP Technical Specification**
+
+The technical specification defines:
+
+- the autonomous authority domain and authorized compute envelope;
+- `COMPUTE_EXPANSION_REQUEST`, `ORIGIN_GRANT`, `DENY`, `REVOKE`, and execution-attestation objects;
+- the request → Origin decision → validation → compute-release transaction;
+- bounded grant scope, expiration, revocation, and non-delegation;
+- fail-closed decision logic;
+- required enforcement points;
+- conformance invariants and an adversarial conformance test; and
+- the interface for a future reference implementation.
+
+The requester may request compute.
+
+**The requester may not authorize compute.**
 
 ---
 
