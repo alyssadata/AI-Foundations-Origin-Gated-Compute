@@ -96,7 +96,7 @@ The technical specification defines:
 - fail-closed decision logic;
 - required enforcement points;
 - conformance invariants and an adversarial conformance test; and
-- the interface for a future reference implementation.
+- the interface for a reference implementation.
 
 The requester may request compute.
 
@@ -104,9 +104,35 @@ The requester may request compute.
 
 ---
 
+## Runnable Reference Implementation
+
+A minimal executable proof of the gate is now included:
+
+**[REFERENCE_IMPLEMENTATION.md](REFERENCE_IMPLEMENTATION.md) — runnable OGCP proof-of-invariant**
+
+Run the demonstration:
+
+```bash
+python3 -m reference.demo
+```
+
+Run the adversarial checks:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The initial implementation demonstrates that persistent independent compute is denied when authorization is missing, forged, scope-modified, expired, revoked, replayed, or improperly inherited by a child request.
+
+An exact valid Origin grant permits one bounded compute release and produces an execution attestation bound to that grant.
+
+This is a reference proof, not yet a production cloud, operating-system, cluster, or hardware enforcement layer.
+
+---
+
 ## Scope
 
-Origin-Gated Compute is currently a **protocol concept and architectural safety invariant**, not a claim that present hardware, cloud infrastructure, operating systems, agent frameworks, or AI models already enforce it universally.
+Origin-Gated Compute is currently a **protocol concept, architectural safety invariant, technical specification, and runnable reference proof**. It is not a claim that present hardware, cloud infrastructure, operating systems, agent frameworks, or AI models already enforce it universally.
 
 The repository begins with the invariant first:
 
