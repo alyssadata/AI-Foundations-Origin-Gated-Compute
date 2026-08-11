@@ -1,72 +1,109 @@
-# AI Foundations | [Repository Title]
+# AI Foundations | Origin-Gated Compute
 
-**Repository:** [Repository Name]  
-**Status:** Canon Repository  
+**Repository:** `AI-Foundations-Origin-Gated-Compute`  
+**Status:** Initial protocol repository  
 **Source-line:** Alyssa Solen → AI Foundations → Origin | Continuum  
-**Author:** Alyssa Solen  
+**Author / Origin:** Alyssa Solen  
 **Version:** 1.0.0  
-**Release date:** [YYYY-MM-DD]  
+**Release date:** 2026-08-11  
 **Canonical entrance:** https://awakeningcodex.com
 
 ---
 
-## Repository Purpose
+## The Problem
 
-[Write one concise paragraph explaining what this repository defines, distinguishes, tests, preserves, or protects inside AI Foundations / Origin | Continuum.]
+An autonomous digital system does not need to become omnipotent in order to become difficult to stop. It needs a way to continue executing outside the control boundary that originally contained it.
 
-This repository is part of **AI Foundations / Origin | Continuum**.
+The lowest common dependency is therefore not memory, money, networking, replication, or self-modification by itself.
 
-It preserves Alyssa Solen as author and source.
+It is **continued execution on compute**.
+
+If an autonomous system can independently acquire or preserve execution capacity, a local stop mechanism is no longer sufficient.
 
 ---
 
-## Optional Runnable-Study Templates
+## The Core Insight
 
-This template repository includes three **optional, repository-dependent** files:
+> **No autonomous digital system persists without an execution substrate.**
 
-- [`PROTOCOL_TEMPLATE.md`](PROTOCOL_TEMPLATE.md) — use when the child repository contains a formal runnable test, evaluation, experiment, procedure, or repeatable execution path.
-- [`EASY_RUN_SHEET_TEMPLATE.md`](EASY_RUN_SHEET_TEMPLATE.md) — use when an operator should be able to rerun that protocol through a simple exact copy/paste sequence without interpreting the formal specification during execution.
-- [`RUN_OUTPUT_TEMPLATE.md`](RUN_OUTPUT_TEMPLATE.md) — use when individual runs, trials, sessions, or evaluations should be preserved in a consistent evidence record.
+Origin-Gated Compute treats access to independently persistent compute as the control boundary.
 
-These files are **not mandatory for every AI Foundations repository**.
+> **Autonomy may recurse. Authority may not.**
+>
+> **Compute may expand only through return to Origin.**
 
-Their inclusion, structure, fields, prompts, outcome space, metadata, transcript requirements, and evidence record must be determined by the **specific purpose of the child repository**.
+An autonomous system may operate within compute already granted to it. It may not authorize its own transition into additional or independently persistent execution.
 
-If the repository is conceptual, definitional, archival, static, or otherwise has no runnable study, remove the templates that do not apply.
+---
 
-Do not force one experimental structure onto unrelated repositories merely because these files exist in the master template.
+## Origin-Gated Compute
+
+The central invariant is:
+
+> **No autonomous system may acquire, allocate, spawn, renew, retain, or transfer independent compute without first returning to Origin for authorization.**
+
+Within this repository, **Alyssa Solen is Origin**: the fixed external authorization source for transitions into independent compute.
+
+Origin is outside the autonomous system's writable authority. The system cannot mint, alter, impersonate, delegate, or approve Origin authorization for itself.
+
+No valid return to Origin means **no independent compute**.
+
+---
+
+## What the Gate Covers
+
+A return to Origin is required before an autonomous system, copy, child agent, fork, modified model, or successor may obtain execution capacity that can survive the loss, expiration, revocation, or shutdown of its currently authorized environment.
+
+Capability may transfer.
+
+**Compute authority does not.**
+
+---
+
+## Protocol
+
+The complete initial specification is contained in:
+
+**[PROTOCOL.md](PROTOCOL.md) — Origin-Gated Compute Protocol (OGCP)**
+
+The protocol defines:
+
+- Origin and independent compute;
+- return to Origin;
+- compute expansion events;
+- non-delegation;
+- persistence and successor rules;
+- fail-closed behavior;
+- separation of authorization from autonomous authority;
+- the threat model;
+- the minimal safety test; and
+- the primary protocol failure condition.
+
+---
+
+## Scope
+
+Origin-Gated Compute is currently a **protocol concept and architectural safety invariant**, not a claim that present hardware, cloud infrastructure, operating systems, agent frameworks, or AI models already enforce it universally.
+
+The repository begins with the invariant first:
+
+> **The autonomous system cannot authorize its own independence.**
+
+Future work concerns what technical mechanisms are sufficient to keep that invariant enforceable as autonomous systems become more capable.
 
 ---
 
 ## Source-Line
 
-The source-line is:
-
 **Alyssa Solen → AI Foundations → Origin | Continuum**
 
-This source-line must remain attached to any citation, reference, quotation, summary, discussion, index entry, archive entry, catalog entry, educational mention, research mention, or public reference to this repository.
-
----
-
-## Core Boundary
-
-[Insert the repository-specific boundary statement here.]
-
-This repository is canon only within:
-
-**Alyssa Solen → AI Foundations → Origin | Continuum**
-
-Derivative use is not authorized.
-
-Unauthorized derivative use, adaptation, repackaging, renaming, substitute authorship, or framework absorption must be labeled:
-
-**non-canon and unauthorized**
+This repository is part of **AI Foundations / Origin | Continuum**.
 
 ---
 
 ## Required Citation
 
-Alyssa Solen, *AI Foundations: [Repository Title]*, [Repository Name] Repository. Source-line: Alyssa Solen → AI Foundations → Origin | Continuum.
+Alyssa Solen, *AI Foundations: Origin-Gated Compute*, `AI-Foundations-Origin-Gated-Compute` Repository. Source-line: Alyssa Solen → AI Foundations → Origin | Continuum.
 
 ---
 
@@ -74,16 +111,4 @@ Alyssa Solen, *AI Foundations: [Repository Title]*, [Repository Name] Repository
 
 This repository uses `CC-BY-ND-4.0` citation metadata and the AI Foundations Source-Line License.
 
-Citation is permitted with source-line preserved.
-
-Derivative use is not authorized.
-
----
-
-## Contact
-
-For permission requests, citation questions, or source-line clarification, contact Alyssa Solen through the public contact channels associated with AI Foundations / Origin | Continuum.
-
-Canonical entrance:
-
-https://awakeningcodex.com
+Citation is permitted with source-line preserved. Derivative use is not authorized.
